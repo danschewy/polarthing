@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application' version '8.13.2'
+    id 'org.jetbrains.kotlin.android' version '2.2.10'
+}
+
+android {
+    namespace 'org.fieldline.logger'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'org.fieldline.logger'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "1.0-review"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+android.testOptions.unitTests.includeAndroidResources = true
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16.1'
+}
+
+tasks.withType(Test).configureEach {
+    if (System.getenv('RR_ROBO_DIR')) {
+        systemProperty 'robolectric.dependency.dir', System.getenv('RR_ROBO_DIR')
+        systemProperty 'robolectric.offline', 'true'
+    }
+    if (System.getenv('RR_SHOTS')) systemProperty 'screens', System.getenv('RR_SHOTS')
+}
+
+dependencies {
+    implementation 'com.github.polarofficial:polar-ble-sdk:6.5.0'
+    implementation 'io.reactivex.rxjava3:rxjava:3.1.10'
+    implementation 'io.reactivex.rxjava3:rxandroid:3.0.2'
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
+}
+
+android.packaging.resources.excludes += ['META-INF/DEPENDENCIES']
+
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8) } }
